@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roz Tech — Technical Co-Founder in China</title>
+    <meta name="description" content="I build your MVP and source your hardware from China. One partner, end-to-end.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #fff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Navigation */
+        nav {
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #1a1a2e;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        
+        .nav-links a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: #1a1a2e;
+        }
+        
+        /* Hero */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            max-width: 800px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+        
+        .hero-badges {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #fff;
+            color: #667eea;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        /* Section styles */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            color: #64748b;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+        
+        /* Value Prop */
+        .value-prop {
+            background: #f8fafc;
+        }
+        
+        .problem-solution {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        
+        .card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            color: #1a1a2e;
+        }
+        
+        .card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        .icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+        
+        .service-card {
+            border: 1px solid #e2e8f0;
+            padding: 40px;
+            border-radius: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .service-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.1);
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        
+        .service-price {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 16px;
+        }
+        
+        .service-features {
+            list-style: none;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            color: #475569;
+            position: relative;
+            padding-left: 24px;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: 700;
+        }
+        
+        /* Case Studies */
+        .case-studies {
+            background: #f8fafc;
+        }
+        
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        
+        .case-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        
+        .case-image {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .case-content {
+            padding: 24px;
+        }
+        
+        .case-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+        
+        .case-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        
+        .case-tag {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        
+        /* Process */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        
+        .step {
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 0 auto 16px;
+        }
+        
+        .step h3 {
+            font-size: 1.125rem;
+            margin-bottom: 8px;
+        }
+        
+        .step p {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        
+        .cta-section p {
+            opacity: 0.9;
+            margin-bottom: 32px;
+            font-size: 1.125rem;
+        }
+        
+        .cta-button-white {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: #94a3b8;
+            padding: 48px 0;
+            text-align: center;
+        }
+        
+        footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 80px 0 60px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .service-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-content">
+                <a href="#" class="logo">Roz Tech</a>
+                <div class="nav-links">
+                    <a href="#services">Services</a>
+                    <a href="#work">Work</a>
+                    <a href="#process">Process</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Your Technical Co-Founder in China</h1>
+            <p class="hero-subtitle">
+                I build your MVP and source your hardware from China. 
+                One partner, end-to-end. No middlemen. No delays.
+            </p>
+            <div class="hero-badges">
+                <span class="badge">📍 Based in Hefei, China</span>
+                <span class="badge">⚡ MVP in 6-8 weeks</span>
+                <span class="badge">🏭 Direct factory access</span>
+            </div>
+            <a href="mailto:zouhir@roztech.dev" class="cta-button">Start Your Project →</a>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="value-prop" id="problem">
+        <div class="container">
+            <h2 class="section-title">The Problem with Hardware Startups</h2>
+            <p class="section-subtitle">
+                You need a software team AND a hardware sourcing agent. 
+                Communication breaks down. Timelines slip. Costs balloon.
+            </p>
+            <div class="problem-solution">
+                <div class="card">
+                    <div class="icon">🔄</div>
+                    <h3>The Old Way</h3>
+                    <p>Hire a dev agency. Hire a sourcing agent. Manage two teams in different time zones. Wait 3 months for a prototype. Pay markup on both sides.</p>
+                </div>
+                <div class="card">
+                    <div class="icon">⚡</div>
+                    <h3>The Roz Tech Way</h3>
+                    <p>One partner. I build your app, firmware, and backend. Then I walk into the factory, review samples, and ensure quality before shipping.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">What I Build</h2>
+            <p class="section-subtitle">
+                End-to-end development for connected products and digital platforms.
+            </p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>🚀 MVP Package</h3>
+                    <p class="service-price">$15,000 – $25,000</p>
+                    <ul class="service-features">
+                        <li>Mobile app (iOS/Android)</li>
+                        <li>Backend API & database</li>
+                        <li>Admin dashboard</li>
+                        <li>6-8 weeks delivery</li>
+                        <li>Clean, maintainable code</li>
+                        <li>Post-launch support</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>🔌 Hardware + Software</h3>
+                    <p class="service-price">Custom quote</p>
+                    <ul class="service-features">
+                        <li>Firmware development</li>
+                        <li>IoT cloud platform</li>
+                        <li>Factory sourcing</li>
+                        <li>Prototype → production</li>
+                        <li>Quality control</li>
+                        <li>Logistics coordination</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="case-studies" id="work">
+        <div class="container">
+            <h2 class="section-title">Selected Work</h2>
+            <p class="section-subtitle">
+                Apps shipped. Games launched. Systems built.
+            </p>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-image">💪</div>
+                    <div class="case-content">
+                        <h3>StaminaX</h3>
+                        <div class="case-tags">
+                            <span class="case-tag">React Native</span>
+                            <span class="case-tag">Subscriptions</span>
+                        </div>
+                        <p>Habit-building app with accountability coaching. Featured health & fitness.</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image">✨</div>
+                    <div class="case-content">
+                        <h3>Glam Face AI</h3>
+                        <div class="case-tags">
+                            <span class="case-tag">iOS</span>
+                            <span class="case-tag">AI/ML</span>
+                        </div>
+                        <p>AI-powered beauty assistant with personalized makeup recommendations.</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image">💰</div>
+                    <div class="case-content">
+                        <h3>NoDebt AI</h3>
+                        <div class="case-tags">
+                            <span class="case-tag">iOS</span>
+                            <span class="case-tag">AI-Powered</span>
+                        </div>
+                        <p>Debt relief planner with personalized strategies and budgeting tools.</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image">🧺</div>
+                    <div class="case-content">
+                        <h3>Laundry Management CRM</h3>
+                        <div class="case-tags">
+                            <span class="case-tag">Web App</span>
+                            <span class="case-tag">Dashboard</span>
+                        </div>
+                        <p>Operations platform with real-time insights, KPIs, and CSV exports.</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image">🩺</div>
+                    <div class="case-content">
+                        <h3>My Diabetes</h3>
+                        <div class="case-tags">
+                            <span class="case-tag">Health</span>
+                            <span class="case-tag">iOS</span>
+                        </div>
+                        <p>Comprehensive diabetes management with visual data and reminders.</p>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-image">🔮</div>
+                    <div class="case-content">
+                        <h3>Astro Co</h3>
+                        <div class="case-tags">
+                            <span class="case-tag">AI-Powered</span>
+                            <span class="case-tag">iOS</span>
+                        </div>
+                        <p>AI astrology guide with personalized readings and compatibility analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">
+                From idea to shipped product. Transparent, fast, no surprises.
+            </p>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Discovery</h3>
+                    <p>We define scope, tech stack, and success metrics. Fixed price quote. No scope creep.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Design</h3>
+                    <p>User flows, wireframes, and clickable prototype. You approve before we build.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Development</h3>
+                    <p>Weekly demos, Slack updates, GitHub access. See progress in real-time.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Sourcing</h3>
+                    <p>If hardware: I visit factories, review samples, negotiate terms. You're in the loop.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Launch</h3>
+                    <p>App store submission, server deployment, store setup. Ready for customers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Ready to Build?</h2>
+            <p>Tell me about your project. I'll reply within 24 hours.</p>
+            <a href="mailto:zouhir@roztech.dev" class="cta-button-white">zouhir@roztech.dev</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 Roz Tech LLC. Built in China.</p>
+            <p style="margin-top: 8px;">
+                <a href="https://x.com/ZouhirLaoulaou">Twitter</a> · 
+                <a href="https://www.linkedin.com/zouhir-laoulaou-2b814012b">LinkedIn</a> · 
+                <a href="https://github.com/managerofallmanagers">GitHub</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
